@@ -35,3 +35,11 @@ Email drafts are not sent. Do not send marketing messages unless the recipient a
 Prospects and PDFs are stored in the browser on this device only. Clearing browser data can remove them. PDFs are not uploaded to a server or attached automatically. Never add API keys, passwords, OAuth secrets or private credentials to this repository.
 
 The repository is currently public. Change it to private in GitHub settings if you do not want the source code publicly visible.
+
+
+## Added in the current workspace update
+- Follow-up dates and an in-app reminder list for open prospects.
+- CSV export and JSON backup/restore for prospect records.
+- Do-not-contact blocking at prospect level; blocked prospects cannot generate outreach drafts.
+- Outreach draft generation requires a verified public email, a specific observation, and an explicit contact/legal-basis confirmation.
+- These reminders are browser-local; they are not push notifications and do not run when the app is closed.

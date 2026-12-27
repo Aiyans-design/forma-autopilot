@@ -25,3 +25,63 @@ $("generate-demo").addEventListener("click",()=>{const l=leads.find(x=>x.id===$(
 $("generate-email").addEventListener("click",()=>{const l=leads.find(x=>x.id===$("email-lead").value);if(!l){toast("Choose a prospect first");return}const issue=$("email-problem").value.trim();const service=$("email-service").value.trim()||"en modern webbplats";if(!issue){toast("Add a specific, verified observation");return}lastEmail="Ämne: En idé för "+l.name+"s digitala närvaro\n\nHej!\n\nJag heter Aiyan och driver FORMA. Jag tittade närmare på "+l.name+(l.city?" i "+l.city:"")+".\n\n"+issue+"\n\nVi på FORMA hjälper företag att skapa "+service+" som gör det enklare för besökare att förstå erbjudandet och ta nästa steg.\n\nSkulle det vara intressant att se ett konkret, kostnadsfritt designförslag för er verksamhet?\n\nVänliga hälsningar,\nAiyan\nFORMA\n\nOm du inte vill få fler meddelanden från mig kan du svara och säga till.";const output=$("email-output");output.innerHTML='<div class="email-subject">'+escapeHTML(lastEmail.split("\n")[0])+'</div>'+escapeHTML(lastEmail.substring(lastEmail.indexOf("\n\n")+2));});
 $("copy-email").addEventListener("click",async()=>{if(!lastEmail){toast("Generate an email draft first");return}try{await navigator.clipboard.writeText(lastEmail);toast("Email copied")}catch{toast("Clipboard unavailable in this browser")}});
 render();
+
+// Public business discovery using Nominatim + Overpass. No contact details are invented.
+const scanTags = {
+  all: '["name"]',
+  beauty: '["shop"~"hairdresser|beauty|cosmetics"]',
+  construction: '["craft"~"builder|electrician|plumber|carpenter|painter|roofer"]',
+  food: '["amenity"~"restaurant|cafe|fast_food"]',
+  retail: '["shop"]',
+  health: '["amenity"~"clinic|dentist|doctors|pharmacy"]',
+  professional: '["office"]',
+  hospitality: '["tourism"~"hotel|guest_house|hostel"]'
+};
+function osmIndustry(t){return t.shop||t.craft||t.office||t.amenity||t.tourism||"Business"}
+function osmProspect(e,city){
+  const t=e.tags||{};
+  return {id:"osm-"+e.type+"-"+e.id,name:t.name,industry:osmIndustry(t),city,
+    website:t.website||t["contact:website"]||"",email:t.email||t["contact:email"]||"",
+    phone:t.phone||t["contact:phone"]||"",source:"OpenStreetMap",
+    sourceUrl:"https://www.openstreetmap.org/"+e.type+"/"+e.id,
+    notes:"Public map listing. Verify all details before contacting.",stage:"New",
+    score:t.website||t["contact:website"]?35:60,demo:false,created:new Date().toISOString()};
+}
+$("scan-businesses")?.addEventListener("click",async()=>{
+  const city=$("scan-city").value.trim();
+  if(!city){toast("Enter a city or region");return;}
+  const btn=$("scan-businesses"),status=$("scan-status"),out=$("scan-results");
+  btn.disabled=true;status.textContent="Locating Swedish area…";out.innerHTML="";
+  try{
+    const g=await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&country=Sweden&q="+encodeURIComponent(city+", Sweden"),{headers:{"Accept-Language":"sv"}});
+    if(!g.ok)throw Error("Location service unavailable");
+    const places=await g.json();if(!places.length)throw Error("No matching Swedish location found");
+    const p=places[0],tag=scanTags[$("scan-industry").value]||scanTags.all;
+    status.textContent="Searching public business map data…";
+    const q='[out:json][timeout:35];(node(around:12000,'+p.lat+','+p.lon+')'+tag+';way(around:12000,'+p.lat+','+p.lon+')'+tag+';relation(around:12000,'+p.lat+','+p.lon+')'+tag+';);out center tags 120;';
+    const resp=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:q});
+    if(!resp.ok)throw Error("Public map service busy. Try again later.");
+    const data=await resp.json();
+    const rows=data.elements.filter(e=>e.tags&&e.tags.name).map(e=>osmProspect(e,city));
+    const unique=rows.filter((x,i,a)=>a.findIndex(y=>y.name.toLowerCase()===x.name.toLowerCase())===i);
+    let added=0;
+    unique.forEach(x=>{if(!leads.some(y=>y.name.toLowerCase()===x.name.toLowerCase()&&y.city.toLowerCase()===x.city.toLowerCase())){leads.push(x);added++;}});
+    save();
+    status.textContent="Found "+unique.length+" named listings. Added "+added+" new prospects. "+(unique.length-added)+" duplicates skipped.";
+    out.innerHTML=unique.slice(0,30).map(x=>'<div class="scan-result"><b>'+escapeHTML(x.name)+'</b><small>'+escapeHTML(x.industry)+' · '+escapeHTML(x.city)+'</small><small>'+escapeHTML(x.website||"No website listed")+' · '+escapeHTML(x.email||"No public email listed")+'</small><a target="_blank" rel="noopener" href="'+escapeHTML(x.sourceUrl)+'">View source ↗</a></div>').join("")||'<div class="empty-state">No named businesses found. Try another location or industry.</div>';
+    toast(added+" prospects added");
+  }catch(e){status.textContent=e.message||"Search failed";toast("Discovery search failed");}
+  finally{btn.disabled=false;}
+});
+
+// Save Basic and Enterprise PDFs locally in IndexedDB.
+function openFormaDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open("forma-assets-v1",1);req.onupgradeneeded=()=>req.result.createObjectStore("pdfs");req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+async function pdfPut(key,file){const db=await openFormaDB();return new Promise((resolve,reject)=>{const tx=db.transaction("pdfs","readwrite");tx.objectStore("pdfs").put({name:file.name,size:file.size,blob:file},key);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
+async function pdfGet(key){const db=await openFormaDB();return new Promise((resolve,reject)=>{const req=db.transaction("pdfs").objectStore("pdfs").get(key);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+async function pdfDelete(key){const db=await openFormaDB();return new Promise((resolve,reject)=>{const tx=db.transaction("pdfs","readwrite");tx.objectStore("pdfs").delete(key);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
+async function pdfRefresh(){for(const k of ["basic","enterprise"]){const f=await pdfGet(k);$(k+"-pdf-status").textContent=f?f.name+" · "+Math.round(f.size/1024)+" KB":"No PDF uploaded";}}
+for(const k of ["basic","enterprise"]){
+  $(k+"-pdf")?.addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;if(f.type!=="application/pdf"||f.size>8*1024*1024){toast("Choose a PDF under 8 MB");return;}try{await pdfPut(k,f);await pdfRefresh();toast("PDF saved on this device");}catch{toast("Could not save PDF");}});
+  $("remove-"+k)?.addEventListener("click",async()=>{await pdfDelete(k);await pdfRefresh();toast("PDF removed");});
+}
+pdfRefresh().catch(()=>{});

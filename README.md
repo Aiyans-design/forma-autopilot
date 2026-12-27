@@ -2,25 +2,36 @@
 
 Mobile-first prospect CRM and sales workspace for FORMA.
 
-## Current starter features
+## Working features
 - Add, search, filter and manage business prospects.
-- Track pipeline stages and a simple lead-priority score.
+- Track pipeline stages, including Interested, Won and Lost.
 - Generate a browser-based website concept from a prospect record.
 - Generate and copy a personalized Swedish email draft.
-- Store records in browser localStorage.
+- Discover named businesses around a chosen Swedish city using public OpenStreetMap data (Nominatim + Overpass).
+- Import published website, email and phone fields when present in map data. Never invent contact details.
+- Skip duplicate business names within the same city.
+- Upload separate Basic and Enterprise PDF offers. PDFs are stored in this browser using IndexedDB.
+
+## Discovery scope and limits
+The discovery module searches a 12 km radius around one selected city at a time and requests up to 120 map objects. It is not a nationwide Swedish company register, does not reliably cover large corporations, and depends on OpenStreetMap completeness. No background crawler is running. Search again for each city or region. Public map data may omit email addresses and websites.
 
 ## Run locally
 Open `index.html` in a browser, or serve this folder with any static file server.
 
 ## Cloudflare Pages
-Connected to the `Aiyans-design/forma-autopilot` GitHub repository. Production branch: `main`. Static deployment: no build command; output directory `/`. Automatic production deploys on `main` are enabled.
+Connected to `Aiyans-design/forma-autopilot`. Production branch: `main`. Static deployment with automatic production deploys on pushes to `main`.
 
-## Important current limitations
-- Prospect data is stored locally in the browser, not in a shared cloud database.
-- Demo concepts are previews only; they are not published customer websites.
-- Email generation creates drafts only. No emails are sent.
-- Prospect discovery, external data enrichment, scheduled jobs and Gmail integration are not implemented yet.
-- Do not add API keys, passwords or private credentials to this repository.
+## Not implemented yet
+- Shared cloud database, authentication and role-based access.
+- Automated nationwide discovery or scheduled background scans.
+- Website audits for mobile, SEO, speed and conversion.
+- AI-powered research and hosted, unique preview websites.
+- Gmail API integration, automatic reply detection or email sending.
+- Follow-up scheduling, opt-out/suppression automation and analytics.
 
-## Privacy
-This repository is currently public. Change it to private in GitHub settings if you do not want the source code publicly visible.
+Email drafts are not sent. Do not send marketing messages unless the recipient and channel meet applicable Swedish marketing and data-protection requirements. Keep human review and suppression checks. Do not invent email addresses or claims about a business.
+
+## Privacy and security
+Prospects and PDFs are stored in the browser on this device only. Clearing browser data can remove them. PDFs are not uploaded to a server or attached automatically. Never add API keys, passwords, OAuth secrets or private credentials to this repository.
+
+The repository is currently public. Change it to private in GitHub settings if you do not want the source code publicly visible.

@@ -13,7 +13,7 @@ Mobile-first prospect CRM and sales workspace for FORMA.
 Open `index.html` in a browser, or serve this folder with any static file server.
 
 ## Cloudflare Pages
-Connected to the `Aiyans-design/forma-autopilot` GitHub repository. Production branch: `main`. Static deployment: no build command; output directory `/`.
+Connected to the `Aiyans-design/forma-autopilot` GitHub repository. Production branch: `main`. Static deployment: no build command; output directory `/`. Automatic production deploys on `main` are enabled.
 
 ## Important current limitations
 - Prospect data is stored locally in the browser, not in a shared cloud database.

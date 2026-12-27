@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101511">
+  <title>FORMA Autopilot</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">F</span><span>FORMA<small>GROWTH ENGINE</small></span></a>
+      <nav>
+        <button class="nav-link active" data-view="overview"><span>◫</span> Overview</button>
+        <button class="nav-link" data-view="leads"><span>◎</span> Prospects</button>
+        <button class="nav-link" data-view="demos"><span>◇</span> Demo studio</button>
+        <button class="nav-link" data-view="outreach"><span>↗</span> Outreach</button>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Local workspace <small>v0.1 · Free edition</small></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><div class="eyebrow">FORMA / WORKSPACE</div><h1 id="page-title">Overview</h1></div><div class="top-actions"><span class="live-pill"><i></i> Workspace ready</span><button class="primary-btn" id="add-lead-top">＋ Add prospect</button></div></header>
+      <section id="view-overview" class="view active">
+        <div class="welcome"><div><div class="eyebrow light">YOUR SALES COMMAND CENTER</div><h2>Turn good prospects<br>into <em>great customers.</em></h2><p>Research, organize and prepare personalized website concepts for businesses that could benefit from a stronger online presence.</p></div><div class="welcome-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-core">F</div><span class="art-label">BUILD<br>WHAT'S NEXT</span></div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>Total prospects</span><strong id="stat-total">0</strong><small>In your workspace</small></article>
+          <article class="stat-card"><span>Qualified</span><strong id="stat-qualified">0</strong><small>Marked as qualified</small></article>
+          <article class="stat-card"><span>Demos created</span><strong id="stat-demos">0</strong><small>Concepts generated</small></article>
+          <article class="stat-card"><span>Won customers</span><strong id="stat-won">0</strong><small>Closed deals</small></article>
+        </div>
+        <div class="content-grid"><article class="panel"><div class="panel-head"><div><div class="eyebrow">PIPELINE</div><h3>Prospect activity</h3></div><button class="text-btn" data-goto="leads">View all →</button></div><div id="recent-leads" class="recent-list"><div class="empty-state">Your prospects will appear here. Add your first business to get started.</div></div></article><article class="panel quick-panel"><div class="eyebrow">QUICK ACTIONS</div><h3>Move FORMA forward</h3><button class="quick-action" data-goto="leads"><span class="quick-icon">＋</span><span><b>Add a prospect</b><small>Save a business to your pipeline</small></span><span>→</span></button><button class="quick-action" data-goto="demos"><span class="quick-icon">◇</span><span><b>Create a demo</b><small>Generate a tailored website concept</small></span><span>→</span></button><button class="quick-action" data-goto="outreach"><span class="quick-icon">↗</span><span><b>Prepare outreach</b><small>Draft a relevant introduction</small></span><span>→</span></button></article></div>
+        <p class="footnote">Free edition · Data is stored in this browser on this device. Export regularly to keep a backup.</p>
+      </section>
+      <section id="view-leads" class="view">
+        <div class="section-intro"><div><div class="eyebrow">YOUR PIPELINE</div><h2>Prospects</h2><p>Keep useful business research in one place.</p></div><button class="primary-btn" id="add-lead">＋ Add prospect</button></div>
+        <div class="toolbar"><input id="lead-search" type="search" placeholder="Search business, city or industry…"><select id="stage-filter"><option value="">All stages</option><option>New</option><option>Researching</option><option>Qualified</option><option>Demo ready</option><option>Contacted</option><option>Interested</option><option>Won</option><option>Lost</option></select></div>
+        <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>BUSINESS</th><th>INDUSTRY</th><th>LOCATION</th><th>STAGE</th><th>SCORE</th><th></th></tr></thead><tbody id="leads-body"></tbody></table></div><div id="leads-empty" class="empty-state">No prospects yet. Add a business to create your first record.</div></div>
+      </section>
+      <section id="view-demos" class="view">
+        <div class="section-intro"><div><div class="eyebrow">CONCEPT WORKSHOP</div><h2>Demo studio</h2><p>Create a starter website concept from a prospect's details. Review all facts before sharing it.</p></div></div>
+        <div class="demo-layout"><article class="panel form-panel"><div class="eyebrow">NEW CONCEPT</div><h3>Build a business preview</h3><label>Business<select id="demo-lead"><option value="">Choose a prospect…</option></select></label><label>Headline<input id="demo-headline" placeholder="e.g. Hantverk med precision"></label><label>Short description<textarea id="demo-description" rows="3" placeholder="Describe the business and what makes it useful to customers…"></textarea></label><label>Primary service<input id="demo-service" placeholder="e.g. Klippning, färgning och styling"></label><button class="primary-btn full" id="generate-demo">Generate preview ↗</button><p class="form-note">Creates a browser preview only. It does not publish a live customer website.</p></article><article class="preview-card"><div class="preview-top"><span><i></i> LIVE CONCEPT PREVIEW</span><span>DESKTOP / MOBILE</span></div><div id="demo-preview" class="preview-placeholder"><div class="placeholder-icon">◇</div><h3>Your next great website starts here.</h3><p>Select a prospect and generate a concept to see it here.</p></div></article></div>
+      </section>
+      <section id="view-outreach" class="view">
+        <div class="section-intro"><div><div class="eyebrow">PERSONALIZED COMMUNICATION</div><h2>Outreach</h2><p>Prepare relevant, individually researched messages. Review permission and recipient details before sending.</p></div></div>
+        <div class="outreach-layout"><article class="panel form-panel"><div class="eyebrow">EMAIL DRAFT</div><h3>Create an introduction</h3><label>Prospect<select id="email-lead"><option value="">Choose a prospect…</option></select></label><label>What did you notice?<textarea id="email-problem" rows="4" placeholder="Describe a verified website issue or business opportunity."></textarea></label><label>FORMA service<input id="email-service" value="modern, mobilanpassad webbplats"></label><button class="primary-btn full" id="generate-email">Generate email draft</button></article><article class="panel email-panel"><div class="email-head"><span class="eyebrow">DRAFT PREVIEW</span><button class="text-btn" id="copy-email">Copy text</button></div><div id="email-output" class="email-output"><div class="empty-state">Your personalized email draft will appear here.</div></div><div class="email-warning">Draft only. This workspace does not send emails. Only contact recipients where you have a lawful basis and comply with applicable marketing rules.</div></article></div>
+      </section>
+    </main>
+  </div>
+  <dialog id="lead-dialog"><form method="dialog" id="lead-form"><div class="dialog-head"><div><div class="eyebrow">NEW RECORD</div><h2>Add prospect</h2></div><button class="icon-btn" value="cancel" aria-label="Close">×</button></div><label>Business name *<input id="business-name" required maxlength="100" placeholder="Example: Studio Form"></label><div class="two-fields"><label>Industry<input id="business-industry" placeholder="Barber / bygg / beauty"></label><label>City<input id="business-city" placeholder="Linköping"></label></div><label>Website<input id="business-website" type="url" placeholder="https://…"></label><label>Public business email<input id="business-email" type="email" placeholder="kontakt@foretag.se"></label><label>Verified observation<textarea id="business-notes" rows="3" placeholder="What did you actually observe?"></textarea></label><div class="dialog-actions"><button class="secondary-btn" value="cancel">Cancel</button><button class="primary-btn" id="save-lead" value="default">Save prospect</button></div></form></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

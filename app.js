@@ -7,7 +7,7 @@ function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(leads));render()
 function escapeHTML(value=""){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2300)}
 function initials(name){return (name||"?").trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase()}
-function showView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));document.querySelectorAll(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.view===name));$("page-title").textContent=({overview:"Overview",leads:"Prospects",demos:"Demo studio",outreach:"Outreach"})[name]||"Overview";if(name==="demos"||name==="outreach")populateSelectors()}
+function showView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));document.querySelectorAll(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.view===name));$("page-title").textContent=({overview:"Overview",discovery:"Discover",leads:"Prospects",demos:"Demo studio",outreach:"Outreach",documents:"Documents"})[name]||"Overview";if(name==="demos"||name==="outreach")populateSelectors()}
 document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.goto)));
 function openLeadDialog(){$("lead-form").reset();$("lead-dialog").showModal()}
